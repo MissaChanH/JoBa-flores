@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Jorge 💛</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #f5f5f5;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ✨ DESTELLO */
+.flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.flash.activo {
+  animation: flashAnim 1s ease;
+}
+
+@keyframes flashAnim {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.container {
+  padding: 60px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.texto {
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.6;
+  font-size: 18px;
+  margin-top: 30px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 14px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #f6c90e, #ffde59);
+  color: #000;
+  cursor: pointer;
+}
+
+/* transiciones */
+.fade-out { animation: fadeOut 0.8s forwards; }
+.fade-in { animation: fadeIn 1s forwards; }
+.hidden { display: none; }
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌻 RAMO */
+.ramo {
+  margin-top: 50px;
+  position: relative;
+  opacity: 0;
+  animation: aparecerRamo 2s ease forwards;
+}
+
+.ramo img {
+  width: 240px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  animation: zoom 3s ease-in-out infinite alternate;
+}
+
+@keyframes aparecerRamo {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* 💚 LUCIÉRNAGAS */
+.luciernagas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luciernagas span {
+  position: absolute;
+  background: #a8ff60;
+  border-radius: 50%;
+  box-shadow:
+    0 0 6px #7CFC00,
+    0 0 12px #7CFC00,
+    0 0 20px #7CFC00;
+  animation: mover linear infinite, parpadear 2s ease-in-out infinite;
+}
+
+@keyframes mover {
+  0% { transform: translate(0, 100vh); }
+  25% { transform: translate(20px, 70vh); }
+  50% { transform: translate(-20px, 40vh); }
+  75% { transform: translate(15px, 10vh); }
+  100% { transform: translate(0, -10vh); }
+}
+
+@keyframes parpadear {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+<div class="luciernagas"></div>
+
+<div class="container" id="inicio">
+<h1>Para Jorge 💛</h1>
+
+No sé en qué momento pasó…<br>
+pero contigo todo se siente diferente 💛<br><br>
+
+Han sido solo dos meses,<br>
+pero me haces sentir cosas que creí olvidadas.<br><br>
+
+Contigo todo fluye, todo es fácil…<br>
+y eso es lo que más me gusta de nosotros.
+</div>
+
+<button onclick="mostrar()">Abrir regalo 🎁</button>
+</div>
+
+<div id="final" class="hidden container">
+
+<div class="texto">
+No sé qué venga después,<br>
+pero si es contigo… quiero descubrirlo ✨<br><br>
+
+Feliz día de las flores amarillas 🌼<br><br>
+<span style="opacity:0.7;">— Missa 💫</span>
+</div>
+
+<div class="ramo">
+  <img src="ramo.png">
+</div>
+
+</div>
+
+<audio id="musica" preload="auto" playsinline>
+  <source src="undisclosed.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function mostrar() {
+  let inicio = document.getElementById("inicio");
+  let final = document.getElementById("final");
+  let audio = document.getElementById("musica");
+  let flash = document.getElementById("flash");
+
+  flash.classList.add("activo");
+  inicio.classList.add("fade-out");
+
+  setTimeout(() => {
+    inicio.style.display = "none";
+    final.classList.remove("hidden");
+    final.classList.add("fade-in");
+
+    audio.currentTime = 33;
+    audio.volume = 0.5;
+    audio.play().catch(()=>{});
+
+    setInterval(() => {
+      if (audio.currentTime >= 93) {
+        audio.pause();
+      }
+    }, 500);
+
+  }, 800);
+}
+
+/* 💚 120 luciérnagas */
+const contenedor = document.querySelector('.luciernagas');
+
+for (let i = 0; i < 120; i++) {
+  let luz = document.createElement('span');
+
+  let size = Math.random() * 4 + 2;
+  luz.style.width = size + 'px';
+  luz.style.height = size + 'px';
+
+  luz.style.left = Math.random() * 100 + 'vw';
+  luz.style.top = Math.random() * 100 + 'vh';
+  luz.style.animationDuration = (6 + Math.random() * 10) + 's';
+  luz.style.animationDelay = Math.random() * 5 + 's';
+
+  contenedor.appendChild(luz);
+}
+</script>
+
+</body>
+</html>
