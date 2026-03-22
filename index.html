@@ -2,8 +2,6 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-
-<!-- 📱 RESPONSIVE -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Para Jorge 💛</title>
@@ -14,11 +12,7 @@ body {
   background: #0b0b0b;
   color: #f5f5f5;
   font-family: 'Segoe UI', sans-serif;
-  text-align: center;
-
-  /* 🔥 SOLUCIÓN CORTE */
   overflow-x: hidden;
-  overflow-y: auto;
 }
 
 /* ✨ DESTELLO */
@@ -44,11 +38,22 @@ body {
   100% { opacity: 0; }
 }
 
-/* 📦 CONTENEDOR (CORREGIDO) */
+/* 📦 CONTENEDOR FLEX (CLAVE) */
 .container {
-  padding: 100px 20px 160px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 20px;
   position: relative;
   z-index: 2;
+}
+
+/* solo para la parte final */
+#final {
+  justify-content: flex-start;
+  padding-top: 80px;
+  padding-bottom: 40px;
 }
 
 h1 {
@@ -62,11 +67,11 @@ h1 {
   margin: auto;
   line-height: 1.6;
   font-size: 20px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 button {
-  margin-top: 30px;
+  margin-top: 25px;
   padding: 18px 36px;
   font-size: 18px;
   border: none;
@@ -92,22 +97,14 @@ button {
 
 /* 🌻 RAMO */
 .ramo {
-  margin-top: 50px;
-  position: relative;
-  opacity: 0;
-  animation: aparecerRamo 2s ease forwards;
+  margin-top: 40px;
+  text-align: center;
 }
 
 .ramo img {
-  width: 300px;
-  max-width: 90%;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  width: 260px;
+  max-width: 85%;
   animation: zoom 3s ease-in-out infinite alternate;
-}
-
-@keyframes aparecerRamo {
-  from { transform: translateY(40px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
 }
 
 @keyframes zoom {
@@ -221,7 +218,7 @@ function mostrar() {
   }, 800);
 }
 
-/* 💚 120 luciérnagas */
+/* 💚 luciérnagas */
 const contenedor = document.querySelector('.luciernagas');
 
 for (let i = 0; i < 120; i++) {
