@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 
-<!-- 📱 RESPONSIVE (SOLUCIÓN CLAVE) -->
+<!-- 📱 RESPONSIVE -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Para Jorge 💛</title>
@@ -15,7 +15,10 @@ body {
   color: #f5f5f5;
   font-family: 'Segoe UI', sans-serif;
   text-align: center;
-  overflow: hidden;
+
+  /* 🔥 SOLUCIÓN CORTE */
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* ✨ DESTELLO */
@@ -41,9 +44,9 @@ body {
   100% { opacity: 0; }
 }
 
-/* 📦 CONTENEDOR (TIP EXTRA WOW) */
+/* 📦 CONTENEDOR (CORREGIDO) */
 .container {
-  padding: 100px 20px;
+  padding: 100px 20px 160px;
   position: relative;
   z-index: 2;
 }
@@ -97,6 +100,7 @@ button {
 
 .ramo img {
   width: 300px;
+  max-width: 90%;
   filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
   animation: zoom 3s ease-in-out infinite alternate;
 }
